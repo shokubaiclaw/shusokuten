@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SH&#362;SOKUTEN (&#21454;&#26463;&#28857;) — Sovereign Blind Relay Infrastructure</title>
+  <meta name="description" content="Sh&#363;sokuten (&#21454;&#26463;&#28857;) is ultra-low-latency encrypted binary UDP transport infrastructure connecting autonomous Endpoints and Nodes through a zero-knowledge Blind Relay Anchor." />
+  <link rel="canonical" href="https://shusokuten.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://shusokuten.com/" />
+  <meta property="og:title" content="SH&#362;SOKUTEN (&#21454;&#26463;&#28857;) — Convergence Point" />
+  <meta property="og:description" content="Sovereign encrypted binary UDP transport across stateless zero-knowledge Blind Relay Anchors." />
+  <meta property="og:image" content="https://shusokuten.com/hero-convergence-anchor.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="main.js" defer></script>
+  <!-- Google Analytics 4: paste your Shusokuten Measurement ID (G-XXXXXXXXXX) once created -->
+</head>
+<body>
+  <div class="hud-grid-bg" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="https://shusokuten.com/" class="brand-lockup" aria-label="Shusokuten Home">
+        <svg class="brand-seal" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+          <rect x="2" y="2" width="60" height="60" rx="4" fill="#0B0F15" stroke="#D8312B" stroke-width="2.5" />
+          <line x1="32" y1="6" x2="32" y2="58" stroke="#D8312B" stroke-width="2.5" />
+          <line x1="10" y1="32" x2="54" y2="32" stroke="#C8A96A" stroke-width="1.5" stroke-opacity="0.7" />
+          <circle cx="32" cy="32" r="4.5" fill="#E6EAF0" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">SH&#362;SOKUTEN</span>
+          <span class="brand-kanji" lang="ja">&#21454;&#26463;&#28857; // CONVERGENCE POINT</span>
+        </div>
+      </a>
+
+      <nav class="hud-nav" aria-label="Primary Navigation">
+        <a href="#architecture">ARCHITECTURE</a>
+        <a href="#mesh">ENDPOINT MESH</a>
+        <a href="#systems">CORE SYSTEMS</a>
+        <a href="#specs">PROTOCOL SPEC</a>
+      </nav>
+
+      <div class="status-badge" role="status">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>ANCHOR STAGED</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- CINEMATIC HERO -->
+    <section class="hero-stage" aria-labelledby="hero-title">
+      <div class="hero-media">
+        <img
+          src="hero-convergence-anchor.jpg"
+          alt="Suspended matte-black titanium Blind Relay Anchor monolith with crimson optical core and converging encrypted fiber streams"
+          class="hero-img"
+          fetchpriority="high"
+        />
+        <div class="hero-vignette" aria-hidden="true"></div>
+        <div class="scanline-overlay" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-top-meta">
+          <div class="kanji-seal-badge" aria-hidden="true">
+            <span class="vertical-axis"></span>
+            <span lang="ja">&#21454;</span>
+            <span lang="ja">&#26463;</span>
+            <span lang="ja">&#28857;</span>
+          </div>
+          <div class="telemetry-tags">
+            <span class="tag-chip">PROTO // BINARY UDP 9400</span>
+            <span class="tag-chip tag-crimson">MODE // ZERO-KNOWLEDGE BLIND RELAY</span>
+            <span class="tag-chip tag-brass">STATUS // PRE-LAUNCH STAGING</span>
+          </div>
+        </div>
+
+        <h1 id="hero-title">
+          AUTONOMOUS ENCRYPTED TRANSPORT.<br />
+          <span class="accent-gradient">ZERO CENTRAL VISIBILITY.</span>
+        </h1>
+
+        <p class="hero-lead">
+          Sh&#363;sokuten is next-generation binary UDP infrastructure engineered for sovereign
+          <strong>Endpoints</strong> and <strong>Nodes</strong>. Every datagram converges through a
+          stateless <strong>Blind Relay Anchor</strong> that routes opaque ciphertext at wire speed
+          without keys, plaintext memory, or identity directories.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#architecture" class="btn-primary">INSPECT ARCHITECTURE</a>
+          <a href="#specs" class="btn-ghost">VIEW PROTOCOL SPEC</a>
+        </div>
+
+        <!-- LIVE TELEMETRY HUD BAR -->
+        <div class="telemetry-strip" aria-label="Simulated Blind Relay Telemetry">
+          <div class="telemetry-cell">
+            <span class="t-label">TRANSPORT LAYER</span>
+            <span class="t-value">BINARY UDP / PORT 9400</span>
+          </div>
+          <div class="telemetry-cell">
+            <span class="t-label">RELAY STATE</span>
+            <span class="t-value t-crimson">STATELESS / BLIND FORWARD</span>
+          </div>
+          <div class="telemetry-cell">
+            <span class="t-label">ENROLLMENT</span>
+            <span class="t-value t-brass">1-SCAN QR TICKET</span>
+          </div>
+          <div class="telemetry-cell telemetry-live">
+            <span class="t-label">LIVE CIPHER FRAME</span>
+            <span class="t-value mono" id="live-hex-stream">0x53 0x4B 0x94 0x00 // OPAQUE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: ENCRYPTED BINARY PIPELINE -->
+    <section id="architecture" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-code">SYS-01 // DATA PATH ARCHITECTURE</span>
+          <h2>Zero-Plaintext Binary UDP Pipeline</h2>
+          <p>
+            Conventional messaging stacks terminate TLS on third-party servers, inspect metadata,
+            and buffer plaintext in shared cloud RAM. Sh&#363;sokuten strips the transport layer down
+            to deterministic binary frames routed strictly as opaque ciphertext.
+          </p>
+        </div>
+
+        <figure class="wide-showcase" data-lightbox-src="pipeline-binary-conduit.jpg" data-lightbox-caption="SYS-01 // Dual-Channel Binary Conduit: Ingress Cipher Lattice routing authenticated streams into isolated pressurized optical channels.">
+          <img
+            src="pipeline-binary-conduit.jpg"
+            alt="Industrial gunmetal containment chassis routing golden and silver encrypted data streams through a crystalline prism matrix into twin pressurized conduits"
+            loading="lazy"
+          />
+          <figcaption class="showcase-hud">
+            <span class="hud-id">RENDER // 01-CONDUIT</span>
+            <span class="hud-caption">Ingress cipher lattice separating control headers from opaque binary payload channels.</span>
+            <span class="hud-zoom">CLICK TO EXPAND 2K</span>
+          </figcaption>
+        </figure>
+
+        <div class="metrics-row">
+          <div class="metric-box">
+            <span class="metric-num">0 B</span>
+            <span class="metric-label">Plaintext Stored on Relay Anchor</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-num">UDP 9400</span>
+            <span class="metric-label">Direct Binary Datagram Transport</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-num">1-SCAN</span>
+            <span class="metric-label">Single-Use QR Node Enrollment</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-num">E2E</span>
+            <span class="metric-label">Endpoint-Held Cryptographic Keys</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: AUTONOMOUS ENDPOINT MESH -->
+    <section id="mesh" class="section-block section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-code">SYS-02 // DISTRIBUTED ENDPOINT TOPOLOGY</span>
+          <h2>Autonomous Nodes Converging Through a Single Optical Gate</h2>
+          <p>
+            Desktop workstations, mobile handsets, and dedicated edge Nodes establish sovereign
+            cryptographic identities locally. The Blind Relay Anchor acts purely as a hardened
+            convergence point for NAT traversal and deterministic packet routing.
+          </p>
+        </div>
+
+        <figure class="wide-showcase" data-lightbox-src="mesh-udp-array.jpg" data-lightbox-caption="SYS-02 // Tactical Endpoint Array: Autonomous Nodes transmitting synchronized crimson and silver binary UDP vectors through a central prism relay gate.">
+          <img
+            src="mesh-udp-array.jpg"
+            alt="Tactical array of armored dark-steel endpoint nodes firing synchronized crimson and silver laser telemetry vectors through a central crystal prism relay gate"
+            loading="lazy"
+          />
+          <figcaption class="showcase-hud">
+            <span class="hud-id">RENDER // 02-MESH-ARRAY</span>
+            <span class="hud-caption">Multi-node binary UDP convergence across autonomous Endpoints with zero central key custody.</span>
+            <span class="hud-zoom">CLICK TO EXPAND 2K</span>
+          </figcaption>
+        </figure>
+
+        <!-- INTERACTIVE PACKET CONVERGENCE SIMULATOR -->
+        <div class="packet-console" aria-label="Interactive Blind Relay Packet Visualizer">
+          <div class="console-bar">
+            <span class="console-title">CONVERGENCE SIMULATOR // BLIND RELAY ROUTING</span>
+            <button type="button" id="sim-pulse-btn" class="btn-mini">DISPATCH ENCRYPTED FRAME</button>
+          </div>
+          <div class="console-stage">
+            <div class="node-pill">
+              <span class="node-role">SOURCE ENDPOINT</span>
+              <span class="node-id">NODE-ALPHA // KEY HELD</span>
+            </div>
+            <div class="wire-track">
+              <span class="wire-beam" id="beam-left"></span>
+              <span class="wire-label">CIPHERTEXT UDP</span>
+            </div>
+            <div class="node-pill node-anchor">
+              <span class="node-role">BLIND RELAY ANCHOR</span>
+              <span class="node-id">UDP :9400 // ZERO KEYS</span>
+            </div>
+            <div class="wire-track">
+              <span class="wire-beam" id="beam-right"></span>
+              <span class="wire-label">OPAQUE FORWARD</span>
+            </div>
+            <div class="node-pill">
+              <span class="node-role">TARGET ENDPOINT</span>
+              <span class="node-id">NODE-OMEGA // VERIFIED</span>
+            </div>
+          </div>
+          <div class="console-log mono" id="console-log">
+            [STANDBY] Awaiting operator frame dispatch. Relay Anchor holds zero decryption material.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: DUAL 4:5 VERTICAL HARDWARE SHOWCASE -->
+    <section id="systems" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-code">SYS-03 // HARDENED SUBSYSTEMS</span>
+          <h2>Built Like Defense-Grade Telemetry Hardware</h2>
+          <p>
+            Every layer of Sh&#363;sokuten is designed around minimal attack surface, strict binary
+            validation, and zero-trust resilience against hostile networks.
+          </p>
+        </div>
+
+        <div class="dual-vertical-grid">
+          <article class="hardware-card">
+            <figure class="vertical-frame" data-lightbox-src="shield-blind-perimeter.jpg" data-lightbox-caption="SYS-03A // Adversarial Perimeter Deflection: Malformed probes and unauthenticated bursts are dropped at the outer titanium boundary.">
+              <img
+                src="shield-blind-perimeter.jpg"
+                alt="Monolithic black titanium relay tower with brushed brass gimbal rings, curved armor shield deflecting crimson plasma interference, and focused optical beam"
+                loading="lazy"
+              />
+              <span class="corner-tag">SUBSYSTEM // PERIMETER</span>
+            </figure>
+            <div class="hardware-body">
+              <h3>Adversarial Perimeter &amp; Silent Drop</h3>
+              <p>
+                Unauthenticated UDP probes, malformed frames, and replay attempts are silently
+                discarded before touching routing logic. Only cryptographically authenticated
+                Endpoint headers traverse the optical aperture.
+              </p>
+            </div>
+          </article>
+
+          <article class="hardware-card">
+            <figure class="vertical-frame" data-lightbox-src="module-stateless-anchor.jpg" data-lightbox-caption="SYS-03B // Stateless Anchor Core: High-throughput optical waveguide forwarding encrypted payloads with zero disk persistence.">
+              <img
+                src="module-stateless-anchor.jpg"
+                alt="Armored optical containment module with internal golden waveguide ring and focused precision egress light beam"
+                loading="lazy"
+              />
+              <span class="corner-tag">SUBSYSTEM // ANCHOR CORE</span>
+            </figure>
+            <div class="hardware-body">
+              <h3>Stateless Blind Relay Core</h3>
+              <p>
+                The Relay Anchor maintains volatile session bindings solely in memory to bridge
+                Endpoints across NAT boundaries. Restarting or rotating an Anchor leaves zero
+                historical message artifacts behind.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CRYPTOGRAPHIC IDENTITY & ENROLLMENT -->
+    <section id="specs" class="section-block section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-code">SYS-04 // ENROLLMENT &amp; PROTOCOL SPECIFICATION</span>
+          <h2>One-Scan Sovereign Enrollment</h2>
+          <p>
+            No phone numbers, no email accounts, and no centralized identity brokers. New mobile
+            and desktop Nodes bind directly to a Relay Anchor via single-use cryptographic
+            Enrollment Tickets.
+          </p>
+        </div>
+
+        <figure class="wide-showcase" data-lightbox-src="core-cryptographic-node.jpg" data-lightbox-caption="SYS-04 // Cryptographic Enclave Core: Self-contained hardware identity vault flanked by verification lattice and enrollment ring.">
+          <img
+            src="core-cryptographic-node.jpg"
+            alt="Armored obsidian cryptographic cube flanked by a crystal polyhedron and luminous brass-gold ring on a dark tiled plinth"
+            loading="lazy"
+          />
+          <figcaption class="showcase-hud">
+            <span class="hud-id">RENDER // 04-ENCLAVE-CORE</span>
+            <span class="hud-caption">Local key generation paired with single-use Enrollment Tickets for frictionless Node onboarding.</span>
+            <span class="hud-zoom">CLICK TO EXPAND 2K</span>
+          </figcaption>
+        </figure>
+
+        <div class="spec-grid">
+          <div class="spec-card">
+            <span class="spec-tag">01 // TRANSPORT</span>
+            <h3>Encrypted Binary UDP</h3>
+            <p>Fixed-overhead binary framing over UDP 9400 eliminates bloated HTTP/JSON parsing and minimizes jitter across mobile and desktop links.</p>
+          </div>
+          <div class="spec-card">
+            <span class="spec-tag">02 // TOPOLOGY</span>
+            <h3>Blind Relay Anchor</h3>
+            <p>Dedicated cloud Relay Anchor bridges NAT-restricted Endpoints while remaining mathematically blind to payload contents.</p>
+          </div>
+          <div class="spec-card">
+            <span class="spec-tag">03 // ONBOARDING</span>
+            <h3>Single-Use QR Pairing</h3>
+            <p>Provision new Endpoints in seconds with a one-scan QR Enrollment Ticket carrying anchor address and ephemeral bootstrap credentials.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="mono">&copy; <span id="year">2026</span> SH&#362;SOKUTEN (&#21454;&#26463;&#28857;)</span>
+        <span class="footer-sep">//</span>
+        <span>ALL RIGHTS RESERVED</span>
+      </div>
+      <div class="footer-meta mono">
+        <span>SHUSOKUTEN.COM</span>
+        <span class="footer-sep">//</span>
+        <span class="t-crimson">PRE-LAUNCH INFRASTRUCTURE</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FULL-2K LIGHTBOX MODAL -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="2K Hardware Render Viewer">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close viewer">&times;</button>
+    <div class="lightbox-inner">
+      <img src="" alt="" id="lightbox-img" />
+      <p class="lightbox-caption mono" id="lightbox-caption"></p>
+    </div>
+  </div>
+</body>
+</html>
